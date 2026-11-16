@@ -1,0 +1,34 @@
+erDiagram
+    CLIENT ||--o{ VOUCHER : "покупает"
+    HOTEL ||--o{ VOUCHER : "входит в"
+    COUNTRY ||--o{ HOTEL : "находится в"
+
+    CLIENT {
+        int     client_id PK
+        string  last_name
+        string  first_name
+        string  patronymic
+        string  phone
+        string  address
+    }
+    COUNTRY {
+        int     country_id PK
+        string  name
+        string  climate
+    }
+    HOTEL {
+        int     hotel_id PK
+        int     country_id FK
+        string  name
+        int     stars
+    }
+    VOUCHER {
+        int     voucher_id PK
+        int     client_id FK
+        int     hotel_id FK
+        date    sale_date
+        date    departure_date
+        int     duration_days
+        decimal price
+        decimal discount_percent
+    }
